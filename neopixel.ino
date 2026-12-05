@@ -1,10 +1,8 @@
 void showNeoStable(Adafruit_NeoPixel &neo)
 {
     neo.show();
-    if (&neo == &pixels[INNER]) {
-        delayMicroseconds(400);
-        neo.show();
-    }
+    delayMicroseconds(400);
+    neo.show();
 }
 
 void lightColor(Adafruit_NeoPixel &neo, int c[3])
