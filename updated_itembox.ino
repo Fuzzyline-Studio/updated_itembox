@@ -9,7 +9,7 @@
  *
  */
 
-#define FIRMWARE_VER 33
+#define FIRMWARE_VER 34
 #define PARTITION_VER 8
 #include "updated_itembox.h"
 #include "esp_system.h"
@@ -19,8 +19,8 @@ void setup()
     Serial.begin(115200);
     has2wifi.SetDebugPrint(&Serial); // 라이브러리 로그를 DebugSerial(UART0+텔넷)로 보냄. 전역 Serial은 begin되지 않아 출력이 버려짐
 
-    // has2wifi.Setup("badland");
-    has2wifi.Setup("city");
+    has2wifi.Setup("badland");
+    // has2wifi.Setup("city");
     // has2wifi.Setup("badland_ruins","Code3824@");
     has2wifi.Send((String)(const char*)my["device_name"], "esp_version", String(FIRMWARE_VER)); // 부팅 시 현재 펌웨어 버전을 서버 device.esp_version에 보고 (OTA 재부팅 후에도 자동 갱신)
     TelnetInit();
